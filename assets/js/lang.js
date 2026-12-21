@@ -148,7 +148,7 @@ const translations = {
     "menu.resume": "Currículum",
     "menu.services": "Servicios",
     "menu.contact": "Contacto",
-    "hero.title": "Alianzas estratégicas..",
+    "hero.title": "Alianzas estratégicas..4",
     "hero.cta1": "Integraciones",
     "hero.cta2": "Skills",
     "sidebar-design": "Habitaciones",
