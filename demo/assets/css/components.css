@@ -1,0 +1,245 @@
+/* =========================================================
+   Componentes reutilizables: botones, tarjetas, etiquetas,
+   marcos de animación, fachadas de embeds, botones flotantes.
+   ========================================================= */
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--r-pill);
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: var(--fs-300);
+  text-decoration: none;
+  line-height: 1.2;
+  transition: transform var(--dur-1) var(--ease), background-color var(--dur-1), border-color var(--dur-1), color var(--dur-1), box-shadow var(--dur-1);
+}
+.btn:hover { transform: translateY(-2px); text-decoration: none; }
+.btn:active { transform: none; }
+.btn--primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 22px var(--glow); }
+.btn--primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--heading)); }
+.btn--ghost { background: transparent; color: var(--heading); border-color: var(--border-strong); }
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn--sm { min-height: 38px; padding: 0.45rem 0.9rem; font-size: var(--fs-200); }
+.btn[aria-pressed="false"] { color: var(--text-muted); }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--heading);
+  text-decoration: none;
+  transition: border-color var(--dur-1), color var(--dur-1), transform var(--dur-1);
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 44px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  font-weight: 600;
+  font-size: var(--fs-200);
+  letter-spacing: 0.06em;
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Ícono del botón de tema: muestra el modo al que se va a cambiar */
+#theme-toggle .icon--moon { display: none; }
+:root[data-theme="light"] #theme-toggle .icon--sun { display: none; }
+:root[data-theme="light"] #theme-toggle .icon--moon { display: block; }
+
+/* ---------- Tarjetas ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Etiquetas ---------- */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.tags li {
+  font-size: var(--fs-100);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.badge {
+  display: inline-block;
+  font-size: var(--fs-100);
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--r-pill);
+}
+.badge--warn { color: var(--warn); border: 1px dashed currentColor; }
+
+.org-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.25rem 0.7rem 0.25rem 0.3rem;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: var(--fs-200);
+  text-decoration: none;
+}
+.org-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: #fff; }
+a.org-chip:hover { border-color: var(--accent); }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link-arrow .icon { width: 0.95em; height: 0.95em; }
+.link-arrow:hover { text-decoration: underline; }
+
+/* ---------- Marcos de animación Lottie ---------- */
+.lottie-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: radial-gradient(circle at 50% 45%, var(--surface-2), var(--surface) 70%);
+}
+.lottie-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.media-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  color: var(--accent);
+}
+.media-fallback .icon { width: 3.5rem; height: 3.5rem; opacity: 0.7; }
+.lottie-frame.is-failed .lottie-canvas,
+.lottie-frame.is-failed .anim-toggle { display: none; }
+.lottie-frame.is-failed .media-fallback { display: grid; }
+
+/* Botón pausa/reproducción: visible siempre en táctil, al pasar/enfocar en escritorio */
+.anim-toggle {
+  position: absolute;
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--heading);
+  opacity: 0;
+  transition: opacity var(--dur-1);
+}
+.anim-toggle .icon { width: 1rem; height: 1rem; }
+.anim-toggle .icon--play { display: none; }
+.anim-toggle[aria-pressed="true"] .icon--play { display: block; }
+.anim-toggle[aria-pressed="true"] .icon--pause { display: none; }
+.lottie-frame:hover .anim-toggle,
+.anim-toggle:focus-visible,
+.anim-toggle[aria-pressed="true"] { opacity: 1; }
+@media (hover: none) { .anim-toggle { opacity: 0.85; } }
+.lottie-frame:not(.is-ready) .anim-toggle { visibility: hidden; }
+
+/* ---------- Fachada de embeds (Sketchfab) ---------- */
+.embed-facade {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: linear-gradient(135deg, var(--surface-2), var(--bg-alt));
+}
+.embed-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-3) var(--ease), filter var(--dur-2);
+  filter: saturate(0.9) brightness(0.8);
+}
+.embed-facade:hover img { transform: scale(1.04); filter: none; }
+.embed-facade img.is-broken { display: none; }
+.embed-facade__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--r-pill);
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.embed-facade iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.embed-facade__close {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+}
+
+/* ---------- Botones flotantes ---------- */
+.fab {
+  position: fixed;
+  right: var(--sp-4);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-1), opacity var(--dur-2), visibility var(--dur-2);
+}
+.fab:hover { transform: scale(1.08); }
+.fab .icon { width: 1.5rem; height: 1.5rem; }
+.fab--wa { bottom: calc(var(--sp-4) + 60px); background: #25d366; color: #0b3d1e; }
+.fab--top {
+  bottom: var(--sp-4);
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 0;
+  visibility: hidden;
+}
+.fab--top.is-visible { opacity: 1; visibility: visible; }

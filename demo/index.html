@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leandro Nieto — Tecnología, Sistemas e Integración de Soluciones</title>
+  <meta name="description" content="Leandro Nieto, Licenciado y Analista en Sistemas con más de 20 años de experiencia en desarrollo y mantenimiento de sistemas, bases de datos SQL, integración de APIs, soporte técnico, automatización de procesos y experiencias 3D y de realidad aumentada.">
+
+  <!-- DEMO: quitar esta línea al migrar a producción (evita que la demo se indexe si se publica por error). -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="canonical" href="https://portfolio-leandro-nieto.netlify.app/">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+
+  <!-- Open Graph / redes -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Leandro Nieto">
+  <meta property="og:title" content="Leandro Nieto — Tecnología, Sistemas e Integración de Soluciones">
+  <meta property="og:description" content="Más de 20 años integrando sistemas, bases de datos, soporte y operación. Desarrollo a medida, APIs, automatización y experiencias 3D y AR.">
+  <meta property="og:url" content="https://portfolio-leandro-nieto.netlify.app/">
+  <meta property="og:image" content="https://portfolio-leandro-nieto.netlify.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Leandro Nieto — Tecnología, Sistemas e Integración de Soluciones">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="profile:first_name" content="Leandro">
+  <meta property="profile:last_name" content="Nieto">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Tema, acento y JS-habilitado antes del primer render (evita parpadeo) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('ln-theme');
+        d.dataset.theme = (t === 'light' || t === 'dark') ? t : 'dark';
+        var a = JSON.parse(localStorage.getItem('ln-accent') || 'null');
+        if (a && a.accent) {
+          d.style.setProperty('--accent-custom', a.accent);
+          d.style.setProperty('--on-accent-custom', a.on);
+          d.classList.add('has-custom-accent');
+        }
+      } catch (e) { d.dataset.theme = 'dark'; }
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/ubuntu-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+
+  <link rel="modulepreload" href="assets/js/main.js">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Leandro Nieto",
+    "jobTitle": "Tecnología, Sistemas e Integración de Soluciones",
+    "url": "https://portfolio-leandro-nieto.netlify.app/",
+    "image": "https://portfolio-leandro-nieto.netlify.app/assets/img/profile.webp",
+    "email": "mailto:planificarmedios@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/leandronieto/"],
+    "knowsLanguage": ["es", "en", "pt"],
+    "hasCredential": "Licenciado y Analista en Sistemas",
+    "knowsAbout": ["Desarrollo de sistemas", "SQL", "Bases de datos", "Integración de APIs", "Soporte técnico", "Automatización de procesos", "CRM", "3D", "Realidad aumentada"],
+    "worksFor": { "@type": "Organization", "name": "Commstore" }
+  }
+  </script>
+
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Saltar al contenido</a>
+
+  <!-- Barra superior (móvil / tablet) -->
+  <div class="topbar">
+    <a class="topbar__brand" href="#inicio">Leandro Nieto</a>
+    <button class="icon-btn topbar__menu" type="button" aria-controls="sidebar" aria-expanded="false"
+            data-i18n-attr="aria-label:a11y.openMenu" aria-label="Abrir menú">
+      <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-list"/></svg>
+    </button>
+  </div>
+  <div class="scrim" hidden></div>
+
+  <!-- Barra lateral -->
+  <header id="sidebar" class="sidebar">
+    <div class="sidebar__inner">
+      <button class="icon-btn sidebar__close" type="button" data-i18n-attr="aria-label:a11y.closeMenu" aria-label="Cerrar menú">
+        <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-x-lg"/></svg>
+      </button>
+
+      <a class="brand" href="#inicio">
+        <img class="brand__avatar" src="assets/img/profile.webp" alt="" width="56" height="56">
+        <span class="brand__text">
+          <span class="brand__name">Leandro Nieto</span>
+          <span class="brand__role" data-i18n="brand.role">Tecnología · Sistemas · Integración</span>
+        </span>
+      </a>
+
+      <nav class="nav" data-i18n-attr="aria-label:a11y.mainNav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-house"/></svg><span data-i18n="nav.home">Inicio</span></a></li>
+          <li><a href="#perfil"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-person-badge"/></svg><span data-i18n="nav.about">Perfil</span></a></li>
+          <li><a href="#especialidades"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-stars"/></svg><span data-i18n="nav.expertise">Especialidades</span></a></li>
+          <li><a href="#trayectoria"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-briefcase"/></svg><span data-i18n="nav.experience">Trayectoria</span></a></li>
+          <li><a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-kanban"/></svg><span data-i18n="nav.projects">Proyectos</span></a></li>
+          <li><a href="#laboratorio"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-joystick"/></svg><span data-i18n="nav.lab">Laboratorio</span></a></li>
+          <li><a href="#inmersivo"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-badge-ar"/></svg><span data-i18n="nav.immersive">3D y realidad aumentada</span></a></li>
+          <li><a href="#habilidades"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-code-slash"/></svg><span data-i18n="nav.skills">Habilidades</span></a></li>
+          <li><a href="#contacto"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chat-dots"/></svg><span data-i18n="nav.contact">Contacto</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__controls">
+        <button id="lang-toggle" class="pill-btn" type="button" lang="en" aria-label="Switch to English">
+          <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-translate"/></svg>
+          <span class="pill-btn__label">EN</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Activar modo claro">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/img/icons.svg#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/img/icons.svg#i-moon-stars"/></svg>
+        </button>
+        <a class="icon-btn" href="https://www.linkedin.com/in/leandronieto/" target="_blank" rel="noopener" aria-label="LinkedIn (se abre en una pestaña nueva)" data-i18n-attr="aria-label:a11y.linkedin">
+          <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-linkedin"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Licenciado y Analista en Sistemas</p>
+          <h1 id="hero-title" class="hero__title">Leandro Nieto</h1>
+          <p class="hero__tagline" data-i18n="hero.tagline">Tecnología, Sistemas e Integración de Soluciones</p>
+
+          <p class="hero__typed">
+            <span data-i18n="hero.focus">Foco en</span>
+            <span class="typed" id="typed" aria-hidden="true"></span><span class="typed__caret" aria-hidden="true"></span>
+            <span class="visually-hidden" data-i18n="hero.focusList">desarrollo de sistemas, SQL y bases de datos, integración de APIs, soporte técnico, automatización de procesos y experiencias 3D y de realidad aumentada.</span>
+          </p>
+
+          <p class="hero__lead" data-i18n="hero.lead">Más de 20 años integrando tecnología, sistemas y operación: desarrollo a medida, bases de datos, soporte e implementación de soluciones en entornos exigentes.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#trayectoria" data-i18n="hero.cta1">Ver trayectoria</a>
+            <a class="btn btn--ghost" href="#contacto" data-i18n="hero.cta2">Contactarme</a>
+          </div>
+
+          <ul class="hero__facts">
+            <li><strong>20+</strong> <span data-i18n="hero.fact1">años de experiencia</span></li>
+            <li><strong>5</strong> <span data-i18n="hero.fact2">organizaciones</span></li>
+            <li><strong>ES · EN · PT</strong> <span data-i18n="hero.fact3">idiomas</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="lottie-frame lottie-frame--hero" data-lottie="assets/lottie/PC-UI.json" data-label-key="hero.anim">
+            <canvas class="lottie-canvas" role="img" aria-label="Ilustración animada de una computadora con interfaces" data-i18n-attr="aria-label:hero.animAlt"></canvas>
+            <div class="media-fallback" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-code-slash"/></svg>
+            </div>
+            <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación">
+              <svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg>
+              <svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PERFIL ===================== -->
+    <section id="perfil" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="about.eyebrow">Perfil</p>
+          <h2 id="about-title" class="section-title" data-i18n="about.title">Sobre mí</h2>
+        </header>
+
+        <div class="about reveal">
+          <figure class="about__card card">
+            <img class="about__photo" src="assets/img/profile.webp" width="200" height="200" loading="lazy"
+                 alt="Retrato de Leandro Nieto" data-i18n-attr="alt:about.photoAlt">
+            <figcaption>
+              <span class="about__name">Leandro Nieto</span>
+              <span class="about__degree">
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-mortarboard"/></svg>
+                <span data-i18n="about.degree">Licenciado y Analista en Sistemas</span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <div class="about__body">
+            <p class="about__lead" data-i18n="about.p1">Tengo más de 20 años de trayectoria en desarrollo de sistemas, seguridad electrónica y gestión tecnológica.</p>
+            <p data-i18n="about.p2">Integro soluciones funcionales y técnicas con foco en resultados, liderazgo y capacidad de adaptación a entornos dinámicos.</p>
+            <p data-i18n="about.p3">Trabajé en entornos exigentes que combinan desarrollo, mantenimiento e implementación de soluciones a medida. Mi perfil une habilidades tecnológicas con una sólida capacidad de gestión, lo que me permite aportar valor tanto en la operación técnica como en la toma de decisiones.</p>
+            <p data-i18n="about.p4">Hoy trabajo desde Commstore, espacio de trabajo orientado a soluciones TI y web.</p>
+
+            <dl class="facts">
+              <div><dt data-i18n="about.k1">Formación</dt><dd data-i18n="about.v1">Licenciado y Analista en Sistemas</dd></div>
+              <div><dt data-i18n="about.k2">Idiomas</dt><dd data-i18n="about.v2">Español, inglés y portugués</dd></div>
+              <div><dt data-i18n="about.k3">Experiencia</dt><dd data-i18n="about.v3">Más de 20 años</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ESPECIALIDADES ===================== -->
+    <section id="especialidades" class="section section--alt" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="expertise.eyebrow">Especialidades</p>
+          <h2 id="exp-title" class="section-title" data-i18n="expertise.title">En qué puedo ayudar</h2>
+          <p class="section-intro" data-i18n="expertise.intro">Cada área está respaldada por experiencia concreta: debajo de cada una figura dónde la apliqué.</p>
+        </header>
+
+        <ul class="expertise-grid">
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-gear-wide-connected"/></svg>
+            <h3 data-i18n="expertise.e1.t">Desarrollo y mantenimiento de sistemas</h3>
+            <p data-i18n="expertise.e1.d">Sistemas a medida para gestión y monitoreo, aplicaciones web y herramientas internas: del análisis al mantenimiento.</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: Medinilla · JPH Lions · Fortress</p>
+          </li>
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-database"/></svg>
+            <h3 data-i18n="expertise.e2.t">SQL y bases de datos</h3>
+            <p data-i18n="expertise.e2.d">Diseño y mantenimiento de bases de datos relacionales (MySQL, PostgreSQL), optimización de consultas y documentación técnica.</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: Medinilla · JPH Lions</p>
+          </li>
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-kanban"/></svg>
+            <h3 data-i18n="expertise.e3.t">CRM y plataformas de gestión</h3>
+            <p data-i18n="expertise.e3.d">Seguimiento de clientes, gestión de tickets e incidencias y herramientas de monitoreo para ordenar la operación y la relación con clientes.</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: Medinilla · Commstore</p>
+          </li>
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-diagram-3"/></svg>
+            <h3 data-i18n="expertise.e4.t">Integración de sistemas y APIs</h3>
+            <p data-i18n="expertise.e4.d">Integración de APIs REST, servicios de terceros y herramientas de monitoreo dentro de soluciones existentes.</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: JPH Lions · Commstore · Medinilla</p>
+          </li>
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-headset"/></svg>
+            <h3 data-i18n="expertise.e5.t">Soporte técnico y resolución de incidencias</h3>
+            <p data-i18n="expertise.e5.d">Soporte remoto y presencial, análisis de incidencias y soluciones alineadas a los requisitos de cada cliente.</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: Commstore · Fortress · Posnet</p>
+          </li>
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-graph-up-arrow"/></svg>
+            <h3 data-i18n="expertise.e6.t">Automatización y mejora de procesos</h3>
+            <p data-i18n="expertise.e6.d">Optimización de procesos operativos y flujos de trabajo; automatización de tareas con Python y línea de comandos.</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: Fortress · Medinilla</p>
+          </li>
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-clock-history"/></svg>
+            <h3 data-i18n="expertise.e7.t">Operación y gestión de servicios</h3>
+            <p data-i18n="expertise.e7.d">Dirección general, gestión financiera y administrativa, coordinación con proveedores, logística y control de stock de equipos.</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: Fortress · Posnet</p>
+          </li>
+          <li class="card expertise reveal">
+            <svg class="icon expertise__icon" aria-hidden="true"><use href="assets/img/icons.svg#i-badge-3d"/></svg>
+            <h3 data-i18n="expertise.e8.t">Tecnologías interactivas, 3D y realidad aumentada</h3>
+            <p data-i18n="expertise.e8.d">Animaciones, modelos 3D en la web y realidad aumentada con estándares abiertos (glTF, WebXR).</p>
+            <p class="expertise__where"><span data-i18n="expertise.where">Aplicado en</span>: <a href="#inmersivo" data-i18n="expertise.e8.w">este portfolio</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== TRAYECTORIA ===================== -->
+    <section id="trayectoria" class="section" aria-labelledby="career-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="career.eyebrow">Trayectoria</p>
+          <h2 id="career-title" class="section-title" data-i18n="career.title">Experiencia profesional</h2>
+        </header>
+
+        <ol class="timeline">
+          <!-- Commstore -->
+          <li class="timeline__item reveal">
+            <article class="card job">
+              <header class="job__head">
+                <img class="job__logo job__logo--wide logo-on-dark" src="assets/img/logos/commstore-light-text.webp" width="127" height="44" alt="Commstore" loading="lazy">
+                <img class="job__logo job__logo--wide logo-on-light" src="assets/img/logos/commstore-dark-text.webp" width="127" height="44" alt="Commstore" loading="lazy">
+                <div>
+                  <h3 class="job__role" data-i18n="career.c.role">Especialista en Soluciones TI y Web</h3>
+                  <p class="job__org">Commstore <span class="job__note" data-i18n="career.c.note">· espacio de trabajo</span></p>
+                  <p class="job__date"><time datetime="2025-01" data-i18n="career.c.from">Enero 2025</time> – <span data-i18n="career.present">actualidad</span></p>
+                </div>
+              </header>
+              <ul class="job__list">
+                <li data-i18n="career.c.t1">Soporte técnico remoto y presencial, y resolución de incidencias.</li>
+                <li data-i18n="career.c.t2">Análisis de incidencias y desarrollo de soluciones TI según los requisitos de cada cliente.</li>
+                <li data-i18n="career.c.t3">Desarrollo de sitios web e interfaces digitales responsivas.</li>
+                <li data-i18n="career.c.t4">Implementación de sistemas de gestión de tickets y seguimiento de problemas.</li>
+                <li data-i18n="career.c.t5">Integración de servicios de terceros (Stockdio).</li>
+                <li data-i18n="career.c.t6">Relación de largo plazo con clientes mediante un servicio eficiente.</li>
+              </ul>
+              <div class="job__related">
+                <span data-i18n="career.c.related">Organizaciones vinculadas:</span>
+                <a class="org-chip" href="https://www.mdpbursatil.com.ar" target="_blank" rel="noopener">
+                  <img src="assets/img/logos/mdp-bursatil.webp" width="24" height="24" alt="" loading="lazy">Mar del Plata Bursátil
+                </a>
+                <span class="org-chip">
+                  <img src="assets/img/logos/bcmp.webp" width="24" height="24" alt="" loading="lazy">Bolsa de Comercio de Mar del Plata
+                </span>
+              </div>
+            </article>
+          </li>
+
+          <!-- JPH Lions -->
+          <li class="timeline__item reveal">
+            <article class="card job">
+              <header class="job__head">
+                <img class="job__logo" src="assets/img/logos/jph-lions.webp" width="56" height="56" alt="JPH Lions" loading="lazy">
+                <div>
+                  <h3 class="job__role" data-i18n="career.j.role">Ingeniero de Software Full-Stack</h3>
+                  <p class="job__org"><a href="https://jphlions.com" target="_blank" rel="noopener">JPH Lions</a></p>
+                  <p class="job__date"><time datetime="2022-08" data-i18n="career.j.from">Agosto 2022</time> – <time datetime="2025-03" data-i18n="career.j.to">Marzo 2025</time></p>
+                </div>
+              </header>
+              <ul class="job__list">
+                <li data-i18n="career.j.t1">Desarrollo y mantenimiento de aplicaciones web con JavaScript, Node.js y SQL.</li>
+                <li data-i18n="career.j.t2">Integración de APIs REST y optimización de bases de datos.</li>
+                <li data-i18n="career.j.t3">Implementación de interfaces responsivas.</li>
+                <li data-i18n="career.j.t4">Escalabilidad, mantenibilidad y rendimiento de las aplicaciones.</li>
+                <li data-i18n="career.j.t5">Colaboración continua con equipos remotos.</li>
+              </ul>
+              <ul class="tags" aria-label="Tecnologías" data-i18n-attr="aria-label:a11y.tech">
+                <li>JavaScript</li><li>Node.js</li><li>SQL</li><li>APIs REST</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Fortress -->
+          <li class="timeline__item reveal">
+            <article class="card job">
+              <header class="job__head">
+                <img class="job__logo" src="assets/img/logos/fortress.webp" width="56" height="56" alt="Fortress Argentina" loading="lazy">
+                <div>
+                  <h3 class="job__role" data-i18n="career.f.role">Gerente General</h3>
+                  <p class="job__org">Fortress Argentina <span class="job__note" data-i18n="career.f.note">· cajas de seguridad privadas</span></p>
+                  <p class="job__date"><time datetime="2018-01" data-i18n="career.f.from">Enero 2018</time> – <time datetime="2022-07" data-i18n="career.f.to">Julio 2022</time></p>
+                </div>
+              </header>
+              <ul class="job__list">
+                <li data-i18n="career.f.t1">Desarrollo de sistemas y optimización operativa.</li>
+                <li data-i18n="career.f.t2">Resolución de incidencias y atención personalizada.</li>
+                <li data-i18n="career.f.t3">Optimización de procesos operativos y flujos de trabajo.</li>
+                <li data-i18n="career.f.t4">Gestión financiera y administrativa: compras, pagos a proveedores, emisión de cheques, facturación, conciliación bancaria, cobranzas y control del flujo de caja.</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Medinilla -->
+          <li class="timeline__item reveal">
+            <article class="card job">
+              <header class="job__head">
+                <img class="job__logo" src="assets/img/logos/medinilla.webp" width="56" height="56" alt="Medinilla Monitoreo y Vigilancia" loading="lazy">
+                <div>
+                  <h3 class="job__role" data-i18n="career.m.role">Ingeniero de Software y Soporte IT</h3>
+                  <p class="job__org"><a href="https://medinillaseguridad.com.ar" target="_blank" rel="noopener">Medinilla</a> <span class="job__note" data-i18n="career.m.note">· monitoreo y vigilancia</span></p>
+                  <p class="job__date"><time datetime="2010-03" data-i18n="career.m.from">Marzo 2010</time> – <time datetime="2018-01" data-i18n="career.m.to">Enero 2018</time></p>
+                </div>
+              </header>
+              <ul class="job__list">
+                <li data-i18n="career.m.t1">Desarrollo de sistemas personalizados para la gestión y el monitoreo de seguridad electrónica.</li>
+                <li data-i18n="career.m.t2">Integración de herramientas de seguimiento de clientes, gestión de incidencias y monitoreo.</li>
+                <li data-i18n="career.m.t3">Diseño y optimización de aplicaciones internas para la eficiencia administrativa y operativa.</li>
+                <li data-i18n="career.m.t4">Colaboración en el despliegue de sistemas privados de cajas de seguridad con Fortress Argentina SA.</li>
+                <li data-i18n="career.m.t5">Mantenimiento de bases de datos y documentación técnica para el soporte operativo.</li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Posnet -->
+          <li class="timeline__item reveal">
+            <article class="card job">
+              <header class="job__head">
+                <img class="job__logo" src="assets/img/logos/fiserv.webp" width="56" height="56" alt="Fiserv" loading="lazy">
+                <div>
+                  <h3 class="job__role" data-i18n="career.p.role">Técnico de Soporte TI</h3>
+                  <p class="job__org"><a href="https://www.fiserv.com.ar/" target="_blank" rel="noopener">Posnet</a> <span class="job__note" data-i18n="career.p.note">· terminales de pago electrónico</span></p>
+                  <p class="job__date"><time datetime="2007-01" data-i18n="career.p.from">Enero 2007</time> – <time datetime="2009-11" data-i18n="career.p.to">Noviembre 2009</time></p>
+                </div>
+              </header>
+              <ul class="job__list">
+                <li data-i18n="career.p.t0">Dirección de operaciones de la Zona Atlántica.</li>
+                <li data-i18n="career.p.t1">Instalación, configuración y actualización de terminales de pago electrónico.</li>
+                <li data-i18n="career.p.t2">Capacitación a clientes en uso, mantenimiento y solución de problemas de los equipos.</li>
+                <li data-i18n="career.p.t3">Control detallado del stock de equipos, reemplazos y actualizaciones.</li>
+                <li data-i18n="career.p.t4">Coordinación con proveedores y logística para el envío y la reparación de equipos.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS ===================== -->
+    <section id="proyectos" class="section section--alt" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="projects.eyebrow">Proyectos</p>
+          <h2 id="projects-title" class="section-title" data-i18n="projects.title">Proyectos y casos reales</h2>
+          <p class="section-intro" data-i18n="projects.intro">Trabajos en los que participé, descriptos solo con lo que efectivamente hice.</p>
+        </header>
+
+        <div class="projects-grid">
+          <article class="card project reveal">
+            <header class="project__head">
+              <img src="assets/img/logos/jph-lions.webp" width="48" height="48" alt="" loading="lazy">
+              <div>
+                <h3>JPH Lions</h3>
+                <p class="project__meta"><span data-i18n="projects.p1.meta">Ingeniero Full-Stack</span> · 2022–2025</p>
+              </div>
+            </header>
+            <p data-i18n="projects.p1.d">Desarrollo y mantenimiento de aplicaciones web: interfaces responsivas, integración de APIs REST y optimización de bases de datos, en colaboración con equipos remotos.</p>
+            <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>SQL</li><li>REST</li></ul>
+            <a class="link-arrow" href="https://jphlions.com" target="_blank" rel="noopener"><span data-i18n="projects.visit">Visitar sitio</span> <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-box-arrow-up-right"/></svg></a>
+          </article>
+
+          <!-- TeAcompañamos: contenido pendiente. No se inventan funcionalidades, tecnologías ni resultados. -->
+          <article class="card project project--pending reveal" data-pending="true">
+            <header class="project__head">
+              <span class="project__icon" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-kanban"/></svg></span>
+              <div>
+                <h3>TeAcompañamos</h3>
+                <p class="project__meta"><span class="badge badge--warn" data-i18n="projects.pending">Contenido pendiente</span></p>
+              </div>
+            </header>
+            <p data-i18n="projects.p2.d">Proyecto propio. La descripción, el rol y las tecnologías se completarán con información confirmada por Leandro antes de publicar.</p>
+          </article>
+
+          <article class="card project reveal">
+            <header class="project__head">
+              <img src="assets/img/logos/mdp-bursatil.webp" width="48" height="48" alt="" loading="lazy">
+              <div>
+                <h3>Mar del Plata Bursátil</h3>
+                <p class="project__meta"><span data-i18n="projects.p3.meta">Desde Commstore</span> · 2025–</p>
+              </div>
+            </header>
+            <p data-i18n="projects.p3.d">Sitios e interfaces web responsivas, análisis de incidencias e integración de servicios de terceros (Stockdio).</p>
+            <ul class="tags"><li>Web</li><li data-i18n="projects.tagIntegration">Integraciones</li><li>Stockdio</li></ul>
+            <a class="link-arrow" href="https://www.mdpbursatil.com.ar" target="_blank" rel="noopener"><span data-i18n="projects.visit">Visitar sitio</span> <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-box-arrow-up-right"/></svg></a>
+          </article>
+
+          <article class="card project reveal">
+            <header class="project__head">
+              <img src="assets/img/logos/medinilla.webp" width="48" height="48" alt="" loading="lazy">
+              <div>
+                <h3 data-i18n="projects.p4.t">Sistemas de seguridad electrónica</h3>
+                <p class="project__meta">Medinilla · 2010–2018</p>
+              </div>
+            </header>
+            <p data-i18n="projects.p4.d">Sistemas a medida para gestión y monitoreo, integración de seguimiento de clientes e incidencias, y colaboración en el despliegue de cajas de seguridad privadas con Fortress Argentina SA.</p>
+            <ul class="tags"><li data-i18n="projects.tagCustom">Desarrollo a medida</li><li>SQL</li><li data-i18n="projects.tagMonitoring">Monitoreo</li></ul>
+          </article>
+
+          <article class="card project reveal">
+            <header class="project__head">
+              <span class="project__icon" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-badge-ar"/></svg></span>
+              <div>
+                <h3 data-i18n="projects.p5.t">Este portfolio</h3>
+                <p class="project__meta" data-i18n="projects.p5.meta">Sitio estático optimizado</p>
+              </div>
+            </header>
+            <p data-i18n="projects.p5.d">HTML, CSS y JavaScript sin frameworks: animaciones Lottie, modelo 3D con realidad aumentada (WebXR, Scene Viewer, Quick Look), dos idiomas, modo claro/oscuro y carga diferida de todo lo pesado.</p>
+            <ul class="tags"><li>glTF</li><li>model-viewer</li><li>Lottie</li><li>WebXR</li></ul>
+            <a class="link-arrow" href="#inmersivo"><span data-i18n="projects.see3d">Ver la demo 3D</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LABORATORIO ===================== -->
+    <section id="laboratorio" class="section" aria-labelledby="lab-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="lab.eyebrow">Laboratorio</p>
+          <h2 id="lab-title" class="section-title" data-i18n="lab.title">Integraciones y experiencias interactivas</h2>
+          <p class="section-intro" data-i18n="lab.intro">Animaciones e interfaces que ilustran las áreas que exploro. Las animaciones son recursos Lottie; los modelos 3D de terceros se acreditan a sus autores.</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filtrar experiencias" data-i18n-attr="aria-label:lab.filterLabel">
+          <button type="button" class="filter is-active" aria-pressed="true" data-filter="*" data-i18n="lab.f.all">Todo</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="anim" data-i18n="lab.f.anim">Animación 3D</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="responsive" data-i18n="lab.f.responsive">Diseño responsivo</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="ai" data-i18n="lab.f.ai">Integraciones IA</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="recognition" data-i18n="lab.f.recognition">Reconocimiento</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="themes" data-i18n="lab.f.themes">Multi-temas</button>
+          <button type="button" class="filter" aria-pressed="false" data-filter="multiverse" data-i18n="lab.f.multiverse">Multiverso 3D</button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
+
+        <ul class="lab-grid">
+          <li class="lab-item" data-cat="anim">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/animation-lottie.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Animación vectorial" data-i18n-attr="aria-label:lab.i1.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-badge-3d"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.anim">Animación 3D</span><strong data-i18n="lab.i1.t">Animación vectorial</strong><span data-i18n="lab.i1.d">Movimiento fluido y liviano con Lottie.</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="responsive">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/responsive-1.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Interfaces adaptables" data-i18n-attr="aria-label:lab.i2.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-phone"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.responsive">Diseño responsivo</span><strong data-i18n="lab.i2.t">Interfaces adaptables</strong><span data-i18n="lab.i2.d">Una misma interfaz para escritorio, tablet y celular.</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="ai">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/MachineLearning.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Aprendizaje automático" data-i18n-attr="aria-label:lab.i3.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-diagram-3"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.ai">Integraciones IA</span><strong data-i18n="lab.i3.t">Aprendizaje automático</strong><span data-i18n="lab.i3.d">Modelado y entrenamiento con TensorFlow y Teachable Machine.</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="recognition">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/VoiceUI.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Interfaces de voz" data-i18n-attr="aria-label:lab.i4.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-chat-dots"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.recognition">Reconocimiento</span><strong data-i18n="lab.i4.t">Interfaces de voz</strong><span data-i18n="lab.i4.d">Reconocimiento de voz como forma de interacción.</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="anim">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/3DInteractiveCar.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Secuencia 3D renderizada" data-i18n-attr="aria-label:lab.i5.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-badge-3d"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.anim">Animación 3D</span><strong data-i18n="lab.i5.t">Secuencia 3D renderizada</strong><span data-i18n="lab.i5.d">Render 3D convertido en animación para la web.</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="responsive">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/responsive-2.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Diseño multiplataforma" data-i18n-attr="aria-label:lab.i6.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-phone"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.responsive">Diseño responsivo</span><strong data-i18n="lab.i6.t">Diseño multiplataforma</strong><span data-i18n="lab.i6.d">Componentes que se reacomodan según el espacio disponible.</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="ai">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/TensorFlow.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Redes neuronales" data-i18n-attr="aria-label:lab.i7.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-diagram-3"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.ai">Integraciones IA</span><strong data-i18n="lab.i7.t">Redes neuronales</strong><span data-i18n="lab.i7.d">Exploración de modelos de IA aplicados a interfaces.</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="recognition">
+            <figure class="card lab-card">
+              <div class="lottie-frame" data-lottie="assets/lottie/FaceScanning.json">
+                <canvas class="lottie-canvas" role="img" aria-label="Reconocimiento facial" data-i18n-attr="aria-label:lab.i8.t"></canvas>
+                <div class="media-fallback" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-eye"/></svg></div>
+                <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pausar animación"><svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg><svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg></button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.recognition">Reconocimiento</span><strong data-i18n="lab.i8.t">Reconocimiento facial</strong><span data-i18n="lab.i8.d">Detección de rostros como entrada de una interfaz.</span></figcaption>
+            </figure>
+          </li>
+
+          <!-- Multi-temas: selector que cambia el color de acento de TODO el sitio -->
+          <li class="lab-item lab-item--wide" data-cat="themes">
+            <figure class="card lab-card picker" id="accent-picker">
+              <div class="picker__stage">
+                <canvas class="picker__canvas" width="320" height="160" data-i18n-attr="aria-label:lab.picker.canvas" aria-label="Paleta de colores: hacé clic para elegir el color de acento"></canvas>
+                <div class="picker__side">
+                  <div class="picker__swatches" role="group" data-i18n-attr="aria-label:lab.picker.presets" aria-label="Colores predefinidos">
+                    <button type="button" class="swatch" data-color="#c9a96e" style="--c:#c9a96e" aria-label="Arena (predeterminado)" data-i18n-attr="aria-label:lab.picker.sand"></button>
+                    <button type="button" class="swatch" data-color="#4fb3b0" style="--c:#4fb3b0" aria-label="Turquesa" data-i18n-attr="aria-label:lab.picker.teal"></button>
+                    <button type="button" class="swatch" data-color="#d65f9b" style="--c:#d65f9b" aria-label="Magenta" data-i18n-attr="aria-label:lab.picker.magenta"></button>
+                    <button type="button" class="swatch" data-color="#6f8ff0" style="--c:#6f8ff0" aria-label="Azul" data-i18n-attr="aria-label:lab.picker.blue"></button>
+                    <button type="button" class="swatch" data-color="#7cc36b" style="--c:#7cc36b" aria-label="Verde" data-i18n-attr="aria-label:lab.picker.green"></button>
+                  </div>
+                  <div class="picker__current"><span class="picker__dot" aria-hidden="true"></span><output id="accent-value">#c9a96e</output></div>
+                  <button type="button" class="btn btn--ghost btn--sm" id="accent-reset">
+                    <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-counterclockwise"/></svg>
+                    <span data-i18n="lab.picker.reset">Restablecer</span>
+                  </button>
+                </div>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.themes">Multi-temas</span><strong data-i18n="lab.picker.t">Elegí el color del sitio</strong><span data-i18n="lab.picker.d">El acento se aplica en vivo a todo el portfolio, calcula el contraste del texto y se recuerda en tu navegador.</span></figcaption>
+            </figure>
+          </li>
+
+          <!-- Multiverso: Sketchfab con fachada (el visor carga solo al hacer clic) -->
+          <li class="lab-item" data-cat="multiverse">
+            <figure class="card lab-card">
+              <div class="embed-facade" data-embed="https://sketchfab.com/models/fa026f8edf824b1c8c9b890259a2c314/embed?autostart=1&amp;ui_theme=dark&amp;ui_hint=0&amp;dnt=1" data-title="High Definition City 2017 — Giimann (Sketchfab)">
+                <img src="https://media.sketchfab.com/models/fa026f8edf824b1c8c9b890259a2c314/thumbnails/b6bdc14c43794c65a1beaf7be6b7f829/e9f4ab25ce6740d183aad09224139a13.jpeg" width="720" height="405" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <button type="button" class="embed-facade__play">
+                  <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-badge-3d"/></svg>
+                  <span data-i18n="lab.load3d">Cargar visor 3D</span>
+                </button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.multiverse">Multiverso 3D</span><strong>High Definition City 2017</strong>
+                <span><span data-i18n="lab.by">Modelo de</span> <a href="https://sketchfab.com/3d-models/high-definition-city-2017-fa026f8edf824b1c8c9b890259a2c314" target="_blank" rel="noopener">Giimann</a> · Sketchfab</span></figcaption>
+            </figure>
+          </li>
+          <li class="lab-item" data-cat="multiverse">
+            <figure class="card lab-card">
+              <div class="embed-facade" data-embed="https://sketchfab.com/models/e885c0ffdcf94d0097a24fb1b91a038f/embed?autostart=1&amp;ui_theme=dark&amp;ui_hint=0&amp;dnt=1" data-title="The Class For The Late Night Trick or Treaters — Imad Hassan (Sketchfab)">
+                <img src="https://media.sketchfab.com/models/e885c0ffdcf94d0097a24fb1b91a038f/thumbnails/4d43ea31fc584482b4e0fe976ae22173/63ba8ba14947466dab9164d0c275271a.jpeg" width="720" height="405" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                <button type="button" class="embed-facade__play">
+                  <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-badge-3d"/></svg>
+                  <span data-i18n="lab.load3d">Cargar visor 3D</span>
+                </button>
+              </div>
+              <figcaption><span class="lab-card__cat" data-i18n="lab.f.multiverse">Multiverso 3D</span><strong>The Class For The Late Night Trick or Treaters</strong>
+                <span><span data-i18n="lab.by">Modelo de</span> <a href="https://sketchfab.com/3d-models/the-class-for-the-late-night-trick-or-treaters-e885c0ffdcf94d0097a24fb1b91a038f" target="_blank" rel="noopener">Imad Hassan</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 3D Y AR ===================== -->
+    <section id="inmersivo" class="section section--alt" aria-labelledby="xr-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="xr.eyebrow">3D y realidad aumentada</p>
+          <h2 id="xr-title" class="section-title" data-i18n="xr.title">UX inmersiva y realidad aumentada</h2>
+          <p class="section-intro" data-i18n="xr.intro">Un modelo 3D real, optimizado para la web, que podés girar, animar y, en un celular compatible, ubicar en tu espacio con realidad aumentada.</p>
+        </header>
+
+        <div class="xr-grid">
+          <figure class="card viewer reveal" id="viewer-card">
+            <div class="viewer__stage" id="viewer-stage">
+              <!-- model-viewer se inyecta al acercarse a esta sección (carga diferida). -->
+              <img class="viewer__poster" src="assets/img/helicopter-poster.webp" width="800" height="600" alt="Vista previa del modelo 3D de un helicóptero" data-i18n-attr="alt:xr.posterAlt" loading="lazy" decoding="async">
+              <div class="viewer__progress" hidden><span></span></div>
+              <p class="viewer__msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="viewer__bar">
+              <button type="button" class="btn btn--ghost btn--sm" id="viewer-load" hidden>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-badge-3d"/></svg><span data-i18n="xr.load">Cargar modelo 3D</span>
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm" id="viewer-anim" aria-pressed="true" disabled>
+                <svg class="icon icon--pause" aria-hidden="true"><use href="assets/img/icons.svg#i-pause-fill"/></svg>
+                <svg class="icon icon--play" aria-hidden="true"><use href="assets/img/icons.svg#i-play-fill"/></svg>
+                <span data-i18n="xr.anim">Animación</span>
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm" id="viewer-rotate" aria-pressed="true" disabled>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-repeat"/></svg><span data-i18n="xr.rotate">Auto-rotación</span>
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm" id="viewer-reset" disabled>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-counterclockwise"/></svg><span data-i18n="xr.reset">Centrar</span>
+              </button>
+              <button type="button" class="btn btn--primary btn--sm" id="viewer-ar" hidden>
+                <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-badge-ar"/></svg><span data-i18n="xr.ar">Ver en tu espacio (AR)</span>
+              </button>
+            </div>
+            <figcaption>
+              <p class="viewer__hint" id="ar-hint" data-i18n="xr.hintDesktop">Arrastrá para girar, usá la rueda o pellizcá para acercar. Para verlo en realidad aumentada, abrí esta página desde un celular o tablet compatible.</p>
+              <p class="viewer__specs"><span data-i18n="xr.specs">Modelo glTF optimizado: 487 KB (antes 2,5 MB) · texturas WebP · geometría comprimida (meshopt).</span></p>
+            </figcaption>
+          </figure>
+
+          <figure class="card depth-card reveal">
+            <button type="button" class="depth" aria-pressed="false" data-i18n-attr="aria-label:xr.depthLabel" aria-label="Mostrar efecto de profundidad">
+              <img class="depth__bg" src="assets/img/mario-rock.webp" width="700" height="800" alt="" loading="lazy" decoding="async">
+              <img class="depth__fg" src="assets/img/mario-greeting.webp" width="573" height="1280" alt="" loading="lazy" decoding="async">
+              <span class="depth__hint" aria-hidden="true"><svg class="icon"><use href="assets/img/icons.svg#i-hand-index"/></svg></span>
+            </button>
+            <figcaption>
+              <strong data-i18n="xr.depthT">Profundidad con CSS 3D</strong>
+              <span data-i18n="xr.depthD">Perspectiva y capas sin WebGL: pasá el mouse, enfocá con el teclado o tocá la tarjeta.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HABILIDADES ===================== -->
+    <section id="habilidades" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="skills.eyebrow">Habilidades</p>
+          <h2 id="skills-title" class="section-title" data-i18n="skills.title">Herramientas y tecnologías</h2>
+        </header>
+
+        <div class="skills-grid">
+          <section class="card skill-group reveal" aria-labelledby="sk1">
+            <h3 id="sk1"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-database"/></svg><span data-i18n="skills.g1">Datos y bases de datos</span></h3>
+            <ul class="tags"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Firebase</li><li>Tableau</li><li>Google Colab</li></ul>
+          </section>
+          <section class="card skill-group reveal" aria-labelledby="sk2">
+            <h3 id="sk2"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-plug"/></svg><span data-i18n="skills.g2">Back-end e integraciones</span></h3>
+            <ul class="tags"><li>Node.js</li><li>Express</li><li>PHP</li><li>Laravel</li><li>Composer</li><li>Python</li><li data-i18n="skills.rest">APIs REST</li></ul>
+          </section>
+          <section class="card skill-group reveal" aria-labelledby="sk3">
+            <h3 id="sk3"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-code-slash"/></svg><span data-i18n="skills.g3">Front-end</span></h3>
+            <ul class="tags"><li>HTML</li><li>CSS / Sass</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Vite</li><li>jQuery</li><li>Bootstrap</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>WordPress / Elementor</li></ul>
+          </section>
+          <section class="card skill-group reveal" aria-labelledby="sk4">
+            <h3 id="sk4"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-gear-wide-connected"/></svg><span data-i18n="skills.g4">Infraestructura y herramientas</span></h3>
+            <ul class="tags"><li>Docker</li><li>Git / GitHub</li><li>SSH / SFTP</li><li>FileZilla</li><li>CMD / PowerShell</li></ul>
+          </section>
+          <section class="card skill-group reveal" aria-labelledby="sk5">
+            <h3 id="sk5"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-diagram-3"/></svg><span data-i18n="skills.g5">IA</span></h3>
+            <ul class="tags"><li>TensorFlow</li><li>Teachable Machine</li></ul>
+          </section>
+          <section class="card skill-group reveal" aria-labelledby="sk6">
+            <h3 id="sk6"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-badge-3d"/></svg><span data-i18n="skills.g6">3D e interactivo</span></h3>
+            <ul class="tags"><li>glTF / GLB</li><li>model-viewer</li><li>WebXR</li><li>Lottie</li><li>Sketchfab</li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section id="contacto" class="section section--contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact card reveal">
+          <div>
+            <p class="eyebrow" data-i18n="contact.eyebrow">Contacto</p>
+            <h2 id="contact-title" class="contact__title" data-i18n="contact.title">¿Conversamos sobre tu proyecto?</h2>
+            <p data-i18n="contact.text">Sistemas, integraciones, soporte o una experiencia interactiva: contame qué necesitás y te respondo a la brevedad.</p>
+          </div>
+          <ul class="contact__links">
+            <li><a class="btn btn--primary" href="mailto:planificarmedios@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-envelope"/></svg><span>planificarmedios@gmail.com</span></a></li>
+            <li><a class="btn btn--ghost" href="https://wa.me/542236065018" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-whatsapp"/></svg><span>WhatsApp</span></a></li>
+            <li><a class="btn btn--ghost" href="https://www.linkedin.com/in/leandronieto/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-linkedin"/></svg><span>LinkedIn</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Leandro Nieto · <span data-i18n="footer.role">Tecnología, Sistemas e Integración de Soluciones</span></p>
+      <p class="footer__credits"><span data-i18n="footer.credits">Modelos 3D de terceros acreditados en el Laboratorio. Íconos: Bootstrap Icons (MIT).</span></p>
+    </div>
+  </footer>
+
+  <a class="fab fab--wa" href="https://wa.me/542236065018" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp (se abre en una pestaña nueva)" data-i18n-attr="aria-label:a11y.whatsapp">
+    <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-whatsapp"/></svg>
+  </a>
+  <a class="fab fab--top" href="#inicio" aria-label="Volver arriba" data-i18n-attr="aria-label:a11y.top">
+    <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow-up-short"/></svg>
+  </a>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Fuentes alojadas localmente (subconjunto "latin", descargado de Google Fonts):
+- Roboto (variable 100–900): SIL Open Font License 1.1 — https://fonts.google.com/specimen/Roboto/license
+- Ubuntu 500 y 700: Ubuntu Font Licence 1.0 — https://ubuntu.com/legal/font-licence
