@@ -1,0 +1,124 @@
+/* =========================================================
+   Tokens de diseño — única fuente de colores, tipografía y espaciado.
+   El modo claro solo redefine variables (sin !important).
+   ========================================================= */
+
+@font-face {
+  font-family: "Ubuntu";
+  src: url("../fonts/ubuntu-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ubuntu";
+  src: url("../fonts/ubuntu-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Tipografía */
+  --font-head: "Ubuntu", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --fs-100: 0.8125rem;
+  --fs-200: 0.875rem;
+  --fs-300: 1rem;
+  --fs-400: 1.125rem;
+  --fs-500: clamp(1.2rem, 1.05rem + 0.6vw, 1.4rem);
+  --fs-600: clamp(1.6rem, 1.25rem + 1.4vw, 2.25rem);
+  --fs-700: clamp(2.6rem, 1.6rem + 4vw, 4.5rem);
+  --lh-tight: 1.15;
+  --lh-body: 1.65;
+
+  /* Espaciado (escala 4px) */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* Formas */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-1: 150ms;
+  --dur-2: 280ms;
+  --dur-3: 600ms;
+
+  /* Layout */
+  --sidebar-w: 288px;
+  --container: 1120px;
+  --topbar-h: 60px;
+
+  /* ---------- Paleta oscura (identidad por defecto) ---------- */
+  --bg: #141414;
+  --bg-alt: #191919;
+  --surface: #1f1f1f;
+  --surface-2: #272727;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #e8e6e1;
+  --text-muted: #a9a59c;
+  --heading: #ffffff;
+  --accent-base: #c9a96e;          /* arena / dorado: hereda el beige del sitio original */
+  --on-accent-base: #1b1508;
+  --glow: rgba(201, 169, 110, 0.16);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.25);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --warn: #e3b341;
+  --viewer-bg: radial-gradient(circle at 50% 40%, #2b2b2b 0%, #161616 75%);
+
+  --accent: var(--accent-custom, var(--accent-base));
+  --on-accent: var(--on-accent-custom, var(--on-accent-base));
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --focus: var(--accent);
+
+  color-scheme: dark;
+}
+
+/* ---------- Paleta clara ---------- */
+:root[data-theme="light"] {
+  --bg: #f6f3ec;
+  --bg-alt: #efebe2;
+  --surface: #ffffff;
+  --surface-2: #f3f0e8;
+  --border: rgba(20, 20, 20, 0.1);
+  --border-strong: rgba(20, 20, 20, 0.2);
+  --text: #26241f;
+  --text-muted: #5d584d;
+  --heading: #141414;
+  --accent-base: #8a6a2f;          /* arena oscurecida: contraste AA sobre fondos claros */
+  --on-accent-base: #ffffff;
+  --glow: rgba(138, 106, 47, 0.14);
+  --shadow: 0 18px 40px rgba(60, 50, 30, 0.12);
+  --shadow-sm: 0 6px 18px rgba(60, 50, 30, 0.08);
+  --scrim: rgba(20, 20, 20, 0.45);
+  --warn: #8a5a00;
+  --viewer-bg: radial-gradient(circle at 50% 40%, #ffffff 0%, #e9e4d8 80%);
+
+  color-scheme: light;
+}
+
+/* Un acento personalizado elegido en el Laboratorio se oscurece en modo claro
+   para conservar legibilidad del texto en color de acento. */
+:root[data-theme="light"].has-custom-accent {
+  --accent: color-mix(in srgb, var(--accent-custom) 70%, #000);
+  --on-accent: #ffffff;
+}
