@@ -78,12 +78,14 @@
 .hero__facts li { display: grid; }
 .hero__facts strong { font-family: var(--font-head); font-size: var(--fs-500); color: var(--heading); }
 
+/* Sin marco: la ilustración se integra al fondo del hero (oscuro y claro) */
 .lottie-frame--hero {
   aspect-ratio: 1;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--border);
-  background: radial-gradient(circle at 50% 45%, var(--surface-2) 0%, var(--bg) 72%);
-  box-shadow: var(--shadow);
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
   max-width: 520px;
   margin-inline: auto;
 }
